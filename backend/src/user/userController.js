@@ -1,0 +1,53 @@
+var userService = require('./userService');
+//  fetch Data function
+var getDataConntrollerfn = async (req, res) =>
+{
+    var empolyee = await userService.getDataFromDBService();
+    res.send({ "status": true, "data": empolyee });
+}
+
+
+//  create Data function
+
+var createUserControllerFn = async (req, res) => 
+{
+    var status = await userService.createUserDBService(req.body);
+    if (status) {
+        res.send({ "status": true, "message": "User created successfully" });
+    } else {
+        res.send({ "status": false, "message": "Error creating user" });
+    }
+}
+
+//  update Data function
+
+var updateUserController = async (req, res) => 
+{
+    console.log(req.params.id);
+    console.log(req.body);
+     
+    var result = await userService.updateUserDBService(req.params.id,req.body);
+
+     if (result) {
+        res.send({ "status": true, "message": "User Updateeeedddddd"} );
+     } else {
+         res.send({ "status": false, "message": "User Updateeeedddddd Faileddddddd" });
+     }
+}
+
+//  delete Data function
+
+var deleteUserController = async (req, res) => 
+{
+     console.log(req.params.id);
+     var result = await userService.removeUserDBService(req.params.id);
+     if (result) {
+        res.send({ "status": true, "message": "User Deleteddd"} );
+     } else {
+         res.send({ "status": false, "message": "User Deleteddd Faileddddddd" });
+     }
+}
+
+// exporting all data function
+
+module.exports = { getDataConntrollerfn, createUserControllerFn,updateUserController,deleteUserController };
